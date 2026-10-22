@@ -1,5 +1,5 @@
-// Edit this file to personalize the site. All project names, dates, and copy
-// below are examples. Keep sampleContent true until you replace them.
+// Edit this file to maintain the portfolio. Repository-backed project summaries
+// and visual sources were reviewed on 2026-10-22. Dates below are actual updates.
 window.PORTFOLIO_DATA = {
   profile: {
     name: 'LIU Haodong',
@@ -19,10 +19,62 @@ window.PORTFOLIO_DATA = {
   },
   projects: [
     {
+      id: 'callirewrite',
+      name: 'CalliRewrite · Panda Calligraphy',
+      category: 'Research reimplementation',
+      description: 'Exploring robotic calligraphy with a Franka Panda browser viewer, scripted character trajectories, and a deformable brush-and-ink model, extending the open-source CalliRewrite project.',
+      stack: ['Python', 'Viser', 'NumPy', 'Pillow', 'URDF'],
+      status: 'Building',
+      repo: 'https://github.com/lhddw02/CalliRewrite_Re',
+      featured: true,
+      visual: 'signal',
+      image: 'assets/projects/callirewrite/panda-simulation.png',
+      imageAlt: 'Static computed preview of the Panda pose, calligraphy canvas, and deformable brush contact model',
+      imageFit: 'contain',
+      context: 'An exploratory reimplementation project based on CalliRewrite by Luo, Wu, and Lian (ICRA 2024). The added Panda viewer uses scripted strokes and an analytical brush model.',
+      features: [
+        'Interactive joint and Cartesian controls for a Franka Panda, with damped least-squares inverse kinematics.',
+        'Playback of scripted 永 (yong) and 一 (yi) trajectories with speed, pause, and loop controls.',
+        'Compression-dependent brush splay, tuft drag, and ink deposition on a 1024 × 1024 canvas.'
+      ],
+      contributions: [
+        'Added a standalone Panda calligraphy viewer with interactive controls and trajectory playback.',
+        'Implemented deformable brush contact and raster ink visualization to connect robot motion with stroke formation.',
+        'Documented reproducible startup, controls, and the generation of a deterministic simulation preview.'
+      ],
+      links: [
+        {label: 'Viewer guide', url: 'https://github.com/lhddw02/CalliRewrite_Re/blob/main/panda_calligraphy/README.md'},
+        {label: 'Original research', url: 'https://github.com/LoYuXr/CalliRewrite'}
+      ],
+      gallery: [
+        {
+          src: 'assets/projects/callirewrite/panda-simulation.png',
+          alt: 'Panda calligraphy expected scene: robot pose, a scripted yi stroke, and brush tuft compression',
+          caption: 'Static preview computed from the repository’s URDF, kinematics, brush-contact, and canvas functions. It illustrates scripted motion rather than a trained-policy result.',
+          source: 'https://github.com/lhddw02/CalliRewrite_Re/blob/645d14d4a0cdaa661d289f513d638bebc2a71661/panda_calligraphy/docs/expected_simulation.png'
+        },
+        {
+          src: 'assets/projects/callirewrite/upstream-teaser.png',
+          alt: 'Overview of the original CalliRewrite research by Luo, Wu, and Lian',
+          caption: 'Original CalliRewrite method overview, retained in the source repository. Credit: Luo, Wu, and Lian, ICRA 2024; shown as research context for the reimplementation.',
+          source: 'https://github.com/lhddw02/CalliRewrite_Re/blob/645d14d4a0cdaa661d289f513d638bebc2a71661/demo/teaser.png'
+        }
+      ],
+      attribution: 'Original CalliRewrite research and upstream assets belong to their credited authors. The added Panda viewer is a prototype with scripted trajectories; pretrained extraction checkpoints and a trained SAC policy are outside this viewer’s implementation.',
+      updates: [
+        {
+          date: '2026-10-20',
+          title: 'Panda calligraphy reimplementation added',
+          description: 'The “first reimplement” repository update adds the standalone viewer, scripted strokes, deformable brush model, and a reproducible static preview.',
+          source: 'https://github.com/lhddw02/CalliRewrite_Re/commit/645d14d4a0cdaa661d289f513d638bebc2a71661'
+        }
+      ]
+    },
+    {
       id: 'final-year-project',
       name: 'Follow-me Robot',
       category: 'Application Project',
-      description: 'The Follow-me Robot aims to track a specific target to assist and stand-by to the target using UWB technology with automatic obsticle avoidance system.  Add its question, your approach, and what you learned or built.',
+      description: 'A robot designed to follow a specific target using UWB technology, with automatic obstacle avoidance to support nearby assistance.',
       stack: [],
       status: 'Finished',
       repo: '',
@@ -31,7 +83,8 @@ window.PORTFOLIO_DATA = {
       visual: 'signal',
       image: 'assets/projects/72_MR02b-24_FinalPoster_ppt.jpg', // e.g. 'assets/projects/follow-me-robot.jpg'
       imageAlt: 'The final poster of the FYP', // Describe the image for visitors using a screen reader.
-      imageFit: 'cover', // 'cover' crops to fill; 'contain' shows the whole image.
+      imageFit: 'contain', // Keep the complete project poster visible.
+      features: ['UWB-based target tracking.', 'Automatic obstacle avoidance.', 'Final-year project presented to academic and industry audiences.'],
       updates: [
         {
           date: '2025-05-12',
@@ -51,46 +104,105 @@ window.PORTFOLIO_DATA = {
       ]
     },
     {
-      id: 'robotics-perception',
-      name: 'Robotics · Perception',
-      category: 'Robotics',
-      description: 'A placeholder for a robotics project. Rename this suggested topic and describe the goal, setup, and progress of your own work.',
-      stack: [],
-      status: 'Exploring',
-      repo: '',
+      id: 'mearm',
+      name: 'MeArm · Simulation & Control',
+      category: 'Robotics simulation',
+      description: 'An articulated MeArm Classic V1 simulation workspace combining joint and Cartesian control, contact-based cube manipulation, and an Arduino command bridge.',
+      stack: ['Python', 'MuJoCo', 'NumPy', 'Arduino', 'URDF / SDF'],
+      status: 'Building',
+      repo: 'https://github.com/lhddw02/MeArm',
       demo: '',
       featured: false,
       visual: 'relay',
-      image: '',
-      imageAlt: '',
+      image: 'assets/projects/mearm/preview.png',
+      imageAlt: 'Articulated MeArm Classic V1 model rendered in MuJoCo',
       imageFit: 'cover',
+      context: 'Adaptation and simulation of the existing MeArm design. Validation covers MuJoCo, software tests, Arduino dry runs, and firmware compilation; physical-arm execution and Gazebo runtime validation remain future work.',
+      features: [
+        'Four independent controls with passive joint couplings that keep the gripper level.',
+        'Forward and inverse kinematics for joint commands and millimetre Cartesian targets.',
+        'Colored-cube scenes with contact- and friction-based simulated pick-and-place.'
+      ],
+      contributions: [
+        'Adapted the MeArm model into a reproducible MJCF / SDF / URDF pipeline, correcting inertias, mimic limits, and collision geometry.',
+        'Implemented independent Python kinematics and inverse-kinematics branch selection with actuator-limit checks.',
+        'Added bidirectional Arduino command synchronization with calibration settings, explicit arming, speed limits, and a watchdog.'
+      ],
+      links: [
+        {label: 'Simulation guide', url: 'https://github.com/lhddw02/MeArm#readme'},
+        {label: 'Recorded animation', url: 'assets/projects/mearm/pick_place.gif'}
+      ],
+      gallery: [
+        {
+          src: 'assets/projects/mearm/preview.png',
+          alt: 'MeArm Classic V1 in a MuJoCo scene with articulated links and an open gripper',
+          caption: 'The articulated MeArm model in MuJoCo, using the repository’s existing robot geometry.',
+          source: 'https://github.com/lhddw02/MeArm/blob/f7220caf60915a62a17f11d964fcdeaeaf0ed38b/docs/preview.png'
+        },
+        {
+          src: 'assets/projects/mearm/cube_scene.png',
+          alt: 'Simulated MeArm next to a tabletop with red, blue, green, and yellow cubes',
+          caption: 'The tabletop manipulation scene used for manual control and simulated cube pick-and-place.',
+          source: 'https://github.com/lhddw02/MeArm/blob/f7220caf60915a62a17f11d964fcdeaeaf0ed38b/docs/cube_scene.png'
+        }
+      ],
+      attribution: 'Original MeArm hardware: MeArm / Ben Gray / phenoptix. The source repository credits Jakub Sikora’s community ROS assembly. Portfolio highlights concern model adaptation, kinematics, and control integration.',
       updates: [
         {
-          date: '2026-10-06',
-          title: 'Exploring the project',
-          description: 'Example update: add what you explored recently, what you observed, and the next step.'
+          date: '2026-10-20',
+          title: 'Simulation visuals and recorded manipulation added',
+          description: 'The “added images” repository update includes the articulated model render, colored-cube scene, and a recorded pick-and-place animation.',
+          source: 'https://github.com/lhddw02/MeArm/commit/f7220caf60915a62a17f11d964fcdeaeaf0ed38b'
         }
       ]
     },
     {
-      id: 'robotics-control',
-      name: 'Robotics · Control',
-      category: 'Robotics',
-      description: 'A placeholder for another robotics project. Replace this suggested topic with a real project and explain the problem you are working on.',
-      stack: [],
+      id: 'so-arm',
+      name: 'SO-ARM · Kinematics & Manipulation',
+      category: 'Robotics simulation',
+      description: 'A ROS 2 workspace for SO100 tabletop pick-and-place and an interactive forward-kinematics lab, with joint controls, live transforms, and Jacobian visualization.',
+      stack: ['ROS 2 Humble', 'Gazebo', 'Python', 'C++', 'RViz'],
       status: 'Building',
-      repo: '',
+      repo: 'https://github.com/lhddw02/so-arm_ws',
       demo: '',
       featured: false,
       visual: 'fieldnotes',
-      image: '',
-      imageAlt: '',
-      imageFit: 'cover',
+      image: 'assets/projects/so-arm/fk-dashboard.png',
+      imageAlt: 'SO100 forward-kinematics dashboard displaying joint angles, tool pose, and transformation matrices',
+      imageFit: 'contain',
+      context: 'The workspace uses the existing SO100 model and ROS 2 Humble / Gazebo Classic. Pick-and-place uses an assisted grasp; the separate kinematics lab uses an idealized, zero-gravity scene for transform experiments.',
+      features: [
+        'A tabletop cube pick-and-place cycle with arm and gripper trajectory controllers and final-pose checks.',
+        'Joint sliders, a live Qt dashboard, and RViz coordinate frames and tool-centre trajectory markers.',
+        'Five-joint forward kinematics, transform-chain inspection, and a position Jacobian with small-motion visualization.'
+      ],
+      contributions: [
+        'Built a measured-state kinematics lab linking joint controls, analytical transforms, Jacobian calculations, and RViz markers.',
+        'Integrated controller-aware launch orchestration and a C++ assisted-grasp plugin for the tabletop demonstration.',
+        'Added mathematical checks and headless smoke-test scripts for kinematics, controller behavior, and object placement.'
+      ],
+      links: [{label: 'Kinematics guide', url: 'https://github.com/lhddw02/so-arm_ws/blob/main/FK_LEARNING.md'}],
+      gallery: [
+        {
+          src: 'assets/projects/so-arm/fk-dashboard.png',
+          alt: 'Forward-kinematics lab with desired and measured angles, TCP pose, and base-to-tool and world-to-tool matrices',
+          caption: 'The live dashboard exposes measured joint states, tool pose, and transform matrices for the SO100 learning workspace.',
+          source: 'https://github.com/lhddw02/so-arm_ws/blob/06d684578997ba114c5bcf6666d7769fe090a826/docs/fk_dashboard.png'
+        },
+        {
+          src: 'assets/projects/so-arm/fk-sliders.png',
+          alt: 'Joint sliders for shoulder pan, shoulder lift, elbow flex, wrist flex, wrist roll, and gripper',
+          caption: 'Independent joint controls publish desired angles while the dashboard reports the simulator’s measured states.',
+          source: 'https://github.com/lhddw02/so-arm_ws/blob/06d684578997ba114c5bcf6666d7769fe090a826/docs/fk_sliders.png'
+        }
+      ],
+      attribution: 'Robot geometry and original joint definitions are retained from the supplied SO100 model. The project contributions focus on simulation integration, control, kinematics, visualization, and verification.',
       updates: [
         {
-          date: '2026-09-28',
-          title: 'A step forward',
-          description: 'Example update: share a recent build, experiment, or finding from your own project.'
+          date: '2026-10-08',
+          title: 'SO-ARM simulation workspace published',
+          description: 'The initial repository snapshot includes the pick-and-place workspace, interactive kinematics lab, documentation, and verification scripts.',
+          source: 'https://github.com/lhddw02/so-arm_ws/commit/06d684578997ba114c5bcf6666d7769fe090a826'
         }
       ]
     }
@@ -98,5 +210,5 @@ window.PORTFOLIO_DATA = {
   github: {
     enabled: false
   },
-  sampleContent: true
+  sampleContent: false
 };

@@ -4,6 +4,8 @@ An editable, technology-focused portfolio for GitHub Pages. The design pairs a w
 
 This is a static website: no framework, installation, or build step is required. It is an editable draft; replace any remaining sample project descriptions, statuses, dates, and updates with your actual information.
 
+The repository-backed CalliRewrite, MeArm, and SO-ARM summaries, update dates, and visual sources were reviewed on **2026-10-22**. They are an editable snapshot of those repositories, rather than automatically refreshed descriptions.
+
 ## Personalize the content
 
 Edit `portfolio-data.js` to change the content in one place:
@@ -16,6 +18,35 @@ Edit `portfolio-data.js` to change the content in one place:
 - `sampleContent`: change to `false` after replacing all example content to remove the sample-content notice.
 
 Keep quotes and commas intact when editing JavaScript. Use an apostrophe inside a double-quoted string, or escape it with `\'` inside a single-quoted string.
+
+### Add project details and evidence
+
+These optional fields add detail to a project's **Project notes** dialog. Omit a field or use an empty array when it does not apply.
+
+| Field | Content |
+| --- | --- |
+| `context` | A short string explaining the project's scope, research background, or prototype limitations. |
+| `features` | An array of short strings describing what the project does. |
+| `contributions` | An array of short strings identifying your own work. Distinguish your additions from upstream methods, hardware, and code. |
+| `gallery` | An array of image objects with `src`, `alt`, `caption`, and optional `source`. Use `src` for the local image path, `alt` for a visual description, `caption` for context, and `source` for the original asset's URL. |
+| `links` | An array of `{ label, url }` objects for guides, related research, or recorded demonstrations. Use full HTTPS URLs or repository-relative paths for local media such as a GIF. |
+| `attribution` | A string crediting original authors or assets and clarifying what is inherited. Keep source license notices alongside copied assets as well. |
+| `updates[].source` | An optional URL linking a project update to a commit, release, or other supporting evidence. |
+
+For example, a gallery item can point to a real file you have added:
+
+```js
+gallery: [
+  {
+    src: 'assets/projects/my-project/preview.png',
+    alt: 'Replace with a description of the image',
+    caption: 'Explain what this view demonstrates and any relevant limitations.',
+    source: 'https://github.com/your-username/your-project/blob/main/docs/preview.png'
+  }
+],
+```
+
+Use captions that distinguish a simulation, computed figure, or upstream method overview from a hardware result. Source and license notes for the current visuals are stored in each project's asset subfolder: [CalliRewrite](assets/projects/callirewrite/README.md), [MeArm](assets/projects/mearm/SOURCES.md), and [SO-ARM](assets/projects/so-arm/SOURCES.md). Keep these notes with the images when publishing.
 
 ### Add a project image
 
@@ -44,7 +75,8 @@ Add an entry to a project’s `updates` array whenever you have meaningful progr
 {
   date: '2026-10-12', // Example date: replace with the actual date.
   title: 'A short description of what changed',
-  description: 'Explain the progress and why it matters in one or two sentences.'
+  description: 'Explain the progress and why it matters in one or two sentences.',
+  source: 'https://github.com/your-username/your-project/commit/commit-sha' // Optional evidence link.
 }
 ```
 
@@ -83,3 +115,5 @@ If your Python installation uses the Windows launcher, use `py` instead of `pyth
 Commit your finished changes to the branch configured for GitHub Pages and push them to GitHub. This template is ready to be served from the repository root. If Pages is already configured for this repository, keep that existing publishing configuration.
 
 The draft itself does not commit, push, or publish any changes.
+
+The stylesheet and scripts in `index.html` include a `?v=20261022-projects` version marker so this update requests fresh files. For a later release, change that marker on all three files if a previously cached version is still appearing.

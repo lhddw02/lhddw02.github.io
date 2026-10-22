@@ -13,6 +13,15 @@
     if (!value) return '';
     try { const url = new URL(value); return ['https:', 'http:'].includes(url.protocol) ? url.href : ''; } catch { return ''; }
   };
+  const assetUrl = (value) => {
+    const path = String(value || '').trim();
+    if (!path) return '';
+    try {
+      const url = new URL(path, document.baseURI);
+      const relative = !/^[a-z][a-z0-9+.-]*:/i.test(path) && !path.startsWith('//');
+      return url.protocol === 'https:' || (relative && ['http:','file:'].includes(url.protocol)) ? url.href : '';
+    } catch { return ''; }
+  };
   const validDate = (value) => {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(value || '')) return false;
     const [year, month, day] = value.split('-').map(Number);
@@ -28,6 +37,12 @@
   const externalLink = (url, label, className = 'text-link') => safeUrl(url) ? `<a class="${className}" href="${escape(safeUrl(url))}" target="_blank" rel="noopener noreferrer">${escape(label)} <span aria-hidden="true">↗</span></a>` : '';
   const status = (value) => `<span class="status-badge status-${escape(String(value || 'Exploring').toLowerCase().replace(/[^a-z]/g,''))}">${escape(value || 'Exploring')}</span>`;
   const stack = (items) => `<div class="stack">${(Array.isArray(items) ? items : []).map((item) => `<span class="stack-tag">${escape(item)}</span>`).join('')}</div>`;
+  const detailList = (title, items) => Array.isArray(items) && items.length ? `<section class="project-detail-block"><h3>${escape(title)}</h3><ul>${items.map((item) => `<li>${escape(item)}</li>`).join('')}</ul></section>` : '';
+  const gallery = (items) => Array.isArray(items) && items.length ? `<section class="project-gallery" aria-label="Project visuals">${items.filter((item) => assetUrl(item.src)).map((item) => `<figure><a href="${escape(assetUrl(item.src))}" target="_blank" rel="noopener noreferrer" aria-label="Open full-size image: ${escape(item.alt)}"><img src="${escape(assetUrl(item.src))}" alt="${escape(item.alt)}" loading="lazy" decoding="async"></a><figcaption>${escape(item.caption || '')}${safeUrl(item.source) ? ` <a href="${escape(safeUrl(item.source))}" target="_blank" rel="noopener noreferrer">Repository source ↗</a>` : ''}</figcaption></figure>`).join('')}</section>` : '';
+  const projectLinks = (items) => (Array.isArray(items) ? items : []).map((item) => {
+    const url = assetUrl(item.url);
+    return url ? `<a class="text-link" href="${escape(url)}" target="_blank" rel="noopener noreferrer">${escape(item.label)} <span aria-hidden="true">↗</span></a>` : '';
+  }).join('');
 
   document.querySelectorAll('[data-profile]').forEach((element) => { element.textContent = profile[element.dataset.profile] || ''; });
   document.getElementById('profile-intro').textContent = profile.intro || '';
@@ -65,15 +80,7 @@
     const variant = ['signal','relay','fieldnotes'].includes(project.visual) ? project.visual : 'signal';
     // Local image paths also work when opening index.html directly from disk.
     // Absolute links may use HTTPS. Unsupported schemes fall back to a sketch.
-    let image = '';
-    const imagePath = String(project.image || '').trim();
-    if (imagePath) {
-      try {
-        const url = new URL(imagePath, document.baseURI);
-        const isRelative = !/^[a-z][a-z0-9+.-]*:/i.test(imagePath) && !imagePath.startsWith('//');
-        if (url.protocol === 'https:' || (isRelative && ['http:','file:'].includes(url.protocol))) image = url.href;
-      } catch { /* Leave the built-in visual in place. */ }
-    }
+    const image = assetUrl(project.image);
     const imageFit = project.imageFit === 'contain' ? 'contain' : 'cover';
     const illustrations = {
       signal: `<svg viewBox="0 0 540 350" aria-hidden="true"><defs><pattern id="project-grid-${index}" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M25 0H0V25" fill="none" stroke="#889e74" stroke-opacity=".12"/></pattern></defs><rect width="540" height="350" fill="url(#project-grid-${index})"/><g fill="none" stroke="#a5b494"><ellipse cx="270" cy="178" rx="106" ry="106"/><ellipse cx="270" cy="178" rx="151" ry="68" transform="rotate(-30 270 178)"/><ellipse cx="270" cy="178" rx="151" ry="68" transform="rotate(30 270 178)"/><path d="M105 178H435M270 57V299" stroke-dasharray="3 6"/></g><g transform="translate(232 130)"><path d="M0 24L40 0L80 24L40 48Z" fill="#d2e6b8" stroke="#677e51"/><path d="M0 24V72L40 96V48Z" fill="#aec791" stroke="#677e51"/><path d="M40 48V96L80 72V24Z" fill="#718959" stroke="#677e51"/></g><g fill="#45652c"><circle cx="390" cy="126" r="5"/><circle cx="139" cy="213" r="4"/><circle cx="270" cy="72" r="4"/></g><g fill="#6c7c5e" font-family="monospace" font-size="8" letter-spacing="1"><text x="407" y="122">QUESTION</text><text x="48" y="232">EXPERIMENT</text><text x="282" y="67">DISCOVERY</text></g></svg>`,
@@ -84,7 +91,7 @@
   };
   grid.innerHTML = projects.map((project,index) => {
     const latest = sortedUpdates(project)[0];
-    return `<article class="project-card ${project.featured ? 'featured' : ''}" id="project-${escape(project.id)}" data-status="${escape(project.status || 'Exploring')}">${art(project,index)}<div class="project-body"><div class="project-meta"><span class="project-category">${escape(project.category)}</span>${status(project.status)}</div><h3>${escape(project.name)}</h3><p class="project-description">${escape(project.description)}</p>${stack(project.stack)}<div class="project-update"><div class="project-update-label"><span>LATEST UPDATE</span>${latest ? `<time datetime="${escape(latest.date)}">${escape(dateLabel(latest.date))}</time>` : ''}</div><p>${escape(latest?.title || 'Project notes coming soon.')}</p></div><div class="project-actions"><button class="project-details-button" data-project-index="${index}" aria-label="Read project notes for ${escape(project.name)}">Project notes <span aria-hidden="true">↗</span></button>${externalLink(project.repo,'Code')}${externalLink(project.demo,'Live demo')}</div><p class="commit-note" id="commit-${index}" hidden></p></div></article>`;
+    return `<article class="project-card ${project.featured ? 'featured' : ''}" id="project-${escape(project.id)}" data-status="${escape(project.status || 'Exploring')}">${art(project,index)}<div class="project-body"><div class="project-meta"><span class="project-category">${escape(project.category)}</span>${status(project.status)}</div><h3>${escape(project.name)}</h3><p class="project-description">${escape(project.description)}</p>${stack(project.stack)}${project.contributions?.length ? `<div class="contribution-preview"><span>CONTRIBUTION HIGHLIGHT</span><p>${escape(project.contributions[0])}</p></div>` : ''}<div class="project-update"><div class="project-update-label"><span>LATEST UPDATE</span>${latest ? `<time datetime="${escape(latest.date)}">${escape(dateLabel(latest.date))}</time>` : ''}</div><p>${escape(latest?.title || 'Project notes coming soon.')}</p></div><div class="project-actions"><button class="project-details-button" data-project-index="${index}" aria-label="Read project notes for ${escape(project.name)}">Project notes <span aria-hidden="true">↗</span></button>${externalLink(project.repo,'Code')}${externalLink(project.demo,'Live demo')}</div><p class="commit-note" id="commit-${index}" hidden></p></div></article>`;
   }).join('');
   grid.querySelectorAll('.project-image').forEach((image) => {
     const useSketch = () => {
@@ -116,8 +123,9 @@
     if (!project) return;
     dialogTrigger = trigger;
     const updates = sortedUpdates(project);
-    document.getElementById('dialog-content').innerHTML = `${data.sampleContent ? '<p class="dialog-sample">DRAFT / EXAMPLE PROJECT CONTENT</p>' : ''}<div class="project-meta"><span class="project-category">${escape(project.category)}</span>${status(project.status)}</div><h2 id="dialog-title">${escape(project.name)}</h2><p class="dialog-description">${escape(project.description)}</p>${stack(project.stack)}<div class="project-actions">${externalLink(project.repo,'View code')}${externalLink(project.demo,'Open live demo')}</div><h3 class="dialog-section-title">Project update history</h3>${updates.length ? updates.map((update) => `<article class="dialog-update"><time datetime="${escape(update.date)}">${escape(dateLabel(update.date))}</time><h3>${escape(update.title)}</h3><p>${escape(update.description)}</p></article>`).join('') : '<p class="dialog-description">Project notes coming soon.</p>'}`;
+    document.getElementById('dialog-content').innerHTML = `${data.sampleContent ? '<p class="dialog-sample">DRAFT / EXAMPLE PROJECT CONTENT</p>' : ''}<div class="project-meta"><span class="project-category">${escape(project.category)}</span>${status(project.status)}</div><h2 id="dialog-title">${escape(project.name)}</h2><p class="dialog-description">${escape(project.description)}</p>${stack(project.stack)}${project.context ? `<p class="project-context">${escape(project.context)}</p>` : ''}<div class="project-actions">${externalLink(project.repo,'View code')}${externalLink(project.demo,'Open live demo')}${projectLinks(project.links)}</div><div class="project-detail-grid">${detailList('Key features',project.features)}${detailList('Contribution highlights',project.contributions)}</div>${gallery(project.gallery)}${project.attribution ? `<p class="project-attribution">${escape(project.attribution)}</p>` : ''}<h3 class="dialog-section-title">Project update history</h3>${updates.length ? updates.map((update) => `<article class="dialog-update"><time datetime="${escape(update.date)}">${escape(dateLabel(update.date))}</time><h3>${escape(update.title)}</h3><p>${escape(update.description)}</p>${safeUrl(update.source) ? `<p class="update-source">${externalLink(update.source,'View repository update')}</p>` : ''}</article>`).join('') : '<p class="dialog-description">Project notes coming soon.</p>'}`;
     dialog.showModal();
+    dialog.scrollTop = 0;
     document.body.classList.add('dialog-open');
   };
   document.addEventListener('click', (event) => {
