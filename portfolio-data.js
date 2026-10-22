@@ -114,9 +114,9 @@ window.PORTFOLIO_DATA = {
       demo: '',
       featured: false,
       visual: 'relay',
-      image: 'assets/projects/mearm/preview.png',
-      imageAlt: 'Articulated MeArm Classic V1 model rendered in MuJoCo',
-      imageFit: 'cover',
+      image: 'assets/projects/mearm/pick_place.gif',
+      imageAlt: 'Animated MuJoCo simulation of the MeArm picking up and moving a cube',
+      imageFit: 'contain',
       context: 'Adaptation and simulation of the existing MeArm design. Validation covers MuJoCo, software tests, Arduino dry runs, and firmware compilation; physical-arm execution and Gazebo runtime validation remain future work.',
       features: [
         'Four independent controls with passive joint couplings that keep the gripper level.',
@@ -133,6 +133,12 @@ window.PORTFOLIO_DATA = {
         {label: 'Recorded animation', url: 'assets/projects/mearm/pick_place.gif'}
       ],
       gallery: [
+        {
+          src: 'assets/projects/mearm/pick_place.gif',
+          alt: 'Recorded simulation of the MeArm grasping and moving a cube',
+          caption: 'Recorded, sped-up MuJoCo pick-and-place sequence from the project repository.',
+          source: 'https://github.com/lhddw02/MeArm/blob/f7220caf60915a62a17f11d964fcdeaeaf0ed38b/docs/pick_place.gif'
+        },
         {
           src: 'assets/projects/mearm/preview.png',
           alt: 'MeArm Classic V1 in a MuJoCo scene with articulated links and an open gripper',
