@@ -211,6 +211,53 @@ window.PORTFOLIO_DATA = {
           source: 'https://github.com/lhddw02/so-arm_ws/commit/06d684578997ba114c5bcf6666d7769fe090a826'
         }
       ]
+    },
+    {
+      id: 'ocean-ros-simulation',
+      name: 'Ocean ROS · Waves & Drone Landing',
+      category: 'Marine robotics simulation',
+      description: 'A ROS 2 and Gazebo testbed for camera-guided drone landings on a wave-driven floating station, running in Docker on Windows.',
+      stack: ['ROS 2 Humble', 'Gazebo Harmonic', 'Python', 'C++', 'AprilTag', 'Docker / WSL2'],
+      status: 'Building',
+      repo: 'https://github.com/lhddw02/ocean-ros-gz-sim',
+      demo: '',
+      featured: true,
+      visual: 'relay',
+      image: 'assets/projects/ocean-ros/drone-landing.gif',
+      imageAlt: 'Animated Gazebo simulation of a drone resetting and landing on a floating ocean station, alongside its live downward-camera AprilTag view',
+      imageFit: 'contain',
+      context: 'Camera-guided landing on a floating station in Gazebo. The outer landing loop uses rendered AprilTag images; Gazebo supplies the multicopter velocity and attitude inner loop. The demonstrated results are from simulation.',
+      features: [
+        'FFT ocean waves with buoyancy, hydrodynamic forces, and a moored floating landing station.',
+        'Downward-camera AprilTag detection, visual alignment, descent, and contact-confirmed touchdown.',
+        'A live annotated camera view and in-window replay control that resets the scene and starts a fresh landing.'
+      ],
+      contributions: [
+        'Integrated ROS 2 Humble and Gazebo Harmonic in Docker, with GPU-accelerated WSLg graphics and bridged simulation topics.',
+        'Implemented AprilTag-based relative-pose landing control, camera overlays, and contact-confirmed motor shutdown.',
+        'Added reset-aware station and contact plugins, repeatable landing controls, and independent simulation verification.'
+      ],
+      links: [
+        {label: 'Landing guide', url: 'https://github.com/lhddw02/ocean-ros-gz-sim/blob/main/LANDING.md'},
+        {label: 'Recorded landing GIF', url: 'assets/projects/ocean-ros/drone-landing.gif'}
+      ],
+      gallery: [
+        {
+          src: 'assets/projects/ocean-ros/drone-landing.gif',
+          alt: 'Gazebo recording of a fresh AprilTag-guided landing after a scene reset, with the connected drone model and live camera panel visible',
+          caption: 'Actual Gazebo capture, 24 October 2026. The replay control resets the scene and starts a fresh AprilTag-guided landing, with the live camera view alongside.',
+          source: 'https://github.com/lhddw02/ocean-ros-gz-sim/blob/7f0443a5dbbfb240b5f294f2981f0c9b6e6ed905/verification/landing-visual-update/replay-landing.gif'
+        }
+      ],
+      attribution: 'Ocean wave simulation and material assets build on ASV Wave Sim by srmainwaring (GPL-3.0). Project highlights concern ROS / Gazebo integration, the floating-station scene, camera-guided landing, and replay controls.',
+      updates: [
+        {
+          date: '2026-10-24',
+          title: 'Camera-guided landing and replay demonstrated',
+          description: 'Verified the connected drone model, live AprilTag camera view, contact-confirmed touchdown, and scene-reset-to-landing workflow in Gazebo.',
+          source: 'https://github.com/lhddw02/ocean-ros-gz-sim/blob/7f0443a5dbbfb240b5f294f2981f0c9b6e6ed905/LANDING.md'
+        }
+      ]
     }
   ],
   github: {
