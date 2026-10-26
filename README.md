@@ -6,6 +6,8 @@ This is a static website: no framework, installation, or build step is required.
 
 The repository-backed CalliRewrite, MeArm, and SO-ARM summaries, update dates, and visual sources were reviewed on **2026-10-22**. They are an editable snapshot of those repositories, rather than automatically refreshed descriptions.
 
+CalliRewrite’s overview and continuous Viser recording of 一 (yi) were refreshed from the repository on **2026-10-26**. Their pinned source revision and visual provenance are recorded in [the CalliRewrite asset notes](assets/projects/callirewrite/README.md).
+
 ## Personalize the content
 
 Edit `portfolio-data.js` to change the content in one place:

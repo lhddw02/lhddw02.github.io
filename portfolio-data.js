@@ -1,5 +1,5 @@
-// Edit this file to maintain the portfolio. Repository-backed project summaries
-// and visual sources were reviewed on 2026-10-22. Dates below are actual updates.
+// Edit this file to maintain the portfolio. Each project records source-backed
+// update dates and visual attribution. CalliRewrite visuals refreshed 2026-10-26.
 window.PORTFOLIO_DATA = {
   profile: {
     name: 'LIU Haodong',
@@ -28,8 +28,8 @@ window.PORTFOLIO_DATA = {
       repo: 'https://github.com/lhddw02/CalliRewrite_Re',
       featured: true,
       visual: 'signal',
-      image: 'assets/projects/callirewrite/panda-simulation.png',
-      imageAlt: 'Static computed preview of the Panda pose, calligraphy canvas, and deformable brush contact model',
+      image: 'assets/projects/callirewrite/panda-overview-2026-10-26.png',
+      imageAlt: 'Panda calligraphy overview combining a Viser robot view with the yi ink canvas and deformable brush contact details',
       imageFit: 'contain',
       context: 'An exploratory reimplementation project based on CalliRewrite by Luo, Wu, and Lian (ICRA 2024). The added Panda viewer uses scripted strokes and an analytical brush model.',
       features: [
@@ -44,14 +44,21 @@ window.PORTFOLIO_DATA = {
       ],
       links: [
         {label: 'Viewer guide', url: 'https://github.com/lhddw02/CalliRewrite_Re/blob/main/panda_calligraphy/README.md'},
+        {label: 'Watch yi simulation', url: 'assets/projects/callirewrite/viser-yi-writing-2026-10-26.gif'},
         {label: 'Original research', url: 'https://github.com/LoYuXr/CalliRewrite'}
       ],
       gallery: [
         {
-          src: 'assets/projects/callirewrite/panda-simulation.png',
-          alt: 'Panda calligraphy expected scene: robot pose, a scripted yi stroke, and brush tuft compression',
-          caption: 'Static preview computed from the repository’s URDF, kinematics, brush-contact, and canvas functions. It illustrates scripted motion rather than a trained-policy result.',
-          source: 'https://github.com/lhddw02/CalliRewrite_Re/blob/645d14d4a0cdaa661d289f513d638bebc2a71661/panda_calligraphy/docs/expected_simulation.png'
+          src: 'assets/projects/callirewrite/panda-overview-2026-10-26.png',
+          alt: 'Updated calligraphy overview showing the Viser Panda scene, yi canvas with Panda-base axes, and computed brush contact',
+          caption: 'Updated repository overview: an actual Viser arm/table capture alongside computed yi canvas and brush-contact details. The panels illustrate different moments.',
+          source: 'https://github.com/lhddw02/CalliRewrite_Re/blob/bf0574962410c7d87b1672fb0d291e223fee9260/panda_calligraphy/docs/expected_simulation.png'
+        },
+        {
+          src: 'assets/projects/callirewrite/viser-yi-writing-2026-10-26.gif',
+          alt: 'Continuous Viser simulation recording of the Franka Panda writing the Chinese character yi, 一',
+          caption: 'Continuous Viser recording of scripted 一 (yi): approach, contact, sweep, and lift. This 19-second GIF repeats for viewing; simulation trajectory looping was disabled.',
+          source: 'https://github.com/lhddw02/CalliRewrite_Re/blob/bf0574962410c7d87b1672fb0d291e223fee9260/panda_calligraphy/docs/viser_yi_drawing.gif'
         },
         {
           src: 'assets/projects/callirewrite/upstream-teaser.png',
@@ -62,6 +69,12 @@ window.PORTFOLIO_DATA = {
       ],
       attribution: 'Original CalliRewrite research and upstream assets belong to their credited authors. The added Panda viewer is a prototype with scripted trajectories; pretrained extraction checkpoints and a trained SAC policy are outside this viewer’s implementation.',
       updates: [
+        {
+          date: '2026-10-26',
+          title: 'Overview and Viser yi recording updated',
+          description: 'Refreshed the project overview and added a continuous Viser recording of the Panda writing 一 (yi), with source provenance for both visuals.',
+          source: 'https://github.com/lhddw02/CalliRewrite_Re/commit/bf0574962410c7d87b1672fb0d291e223fee9260'
+        },
         {
           date: '2026-10-20',
           title: 'Panda calligraphy reimplementation added',
