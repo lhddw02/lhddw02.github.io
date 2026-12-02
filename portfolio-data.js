@@ -202,46 +202,73 @@ window.PORTFOLIO_DATA = {
     },
     {
       id: 'so-arm',
-      name: 'SO-ARM · Kinematics & Manipulation',
+      name: 'SO-ARM · Hardware Mirroring & Simulation',
       category: 'Robotics simulation',
-      description: 'A ROS 2 workspace for SO100 tabletop pick-and-place and an interactive forward-kinematics lab, with joint controls, live transforms, and Jacobian visualization.',
-      stack: ['ROS 2 Humble', 'Gazebo', 'Python', 'C++', 'RViz'],
+      description: 'A ROS 2 workspace that mirrors a physical SO-101 in Gazebo and Viser, with collision-enabled tabletop scenes. It also includes an SO100 pick-and-place demo and an interactive forward-kinematics lab.',
+      stack: ['ROS 2 Humble', 'Gazebo Classic 11', 'Viser', 'Python', 'C++', 'RViz'],
       status: 'Building',
       repo: 'https://github.com/lhddw02/so-arm_ws',
       demo: '',
       featured: false,
       visual: 'fieldnotes',
-      image: 'assets/projects/so-arm/fk-dashboard.png',
-      imageAlt: 'SO100 forward-kinematics dashboard displaying joint angles, tool pose, and transformation matrices',
+      image: 'assets/projects/so-arm/p09-gazebo-box-mount.jpg',
+      imageAlt: 'Gazebo view of the SO-101 mounted on a white box between two bottles in the reconstructed tabletop scene',
       imageFit: 'contain',
-      context: 'The workspace uses the existing SO100 model and ROS 2 Humble / Gazebo Classic. Pick-and-place uses an assisted grasp; the separate kinematics lab uses an idealized, zero-gravity scene for transform experiments.',
+      context: 'Calibrated SO-101 encoder readings flow from the physical arm to the viewers. In collision-enabled scenes, Gazebo simulates the robot and objects, and Viser displays the resulting poses and contact points.',
       features: [
-        'A tabletop cube pick-and-place cycle with arm and gripper trajectory controllers and final-pose checks.',
-        'Joint sliders, a live Qt dashboard, and RViz coordinate frames and tool-centre trajectory markers.',
-        'Five-joint forward kinematics, transform-chain inspection, and a position Jacobian with small-motion visualization.'
+        'Six SO-101 motor encoders read at 30 Hz, with LeRobot calibration and a hardware-free demo mode.',
+        'Shared Gazebo and Viser scenes, including a classroom tabletop with fixed obstacles and the reconstructed p09_014 scene with movable bottles.',
+        'Separate SO100 demos for assisted cube pick-and-place and for forward kinematics, with joint sliders, live transforms, and Jacobian visualization.'
       ],
       contributions: [
-        'Built a measured-state kinematics lab linking joint controls, analytical transforms, Jacobian calculations, and RViz markers.',
-        'Integrated controller-aware launch orchestration and a C++ assisted-grasp plugin for the tabletop demonstration.',
-        'Added mathematical checks and headless smoke-test scripts for kinematics, controller behavior, and object placement.'
+        'Built a calibrated encoder bridge that feeds a shared ROS 2 joint stream to independently launched Gazebo and Viser viewers.',
+        'Integrated an AOE scene importer that carries tabletop geometry, object poses, and collision shapes into the shared scene format.',
+        'Added a bottle-nudge demo from the box-top mount, alongside the original SO100 kinematics lab and headless pick-and-place checks.'
       ],
-      links: [{label: 'Kinematics guide', url: 'https://github.com/lhddw02/so-arm_ws/blob/main/FK_LEARNING.md'}],
+      links: [
+        {label: 'SO-101 mirror guide', url: 'https://github.com/lhddw02/so-arm_ws/blob/6b1b37b8c019c0f0f703d8e248ee6c26aa945898/README.md#so-101-in-gazebo-and-viser'},
+        {label: 'Kinematics guide', url: 'https://github.com/lhddw02/so-arm_ws/blob/main/FK_LEARNING.md'}
+      ],
       gallery: [
+        {
+          src: 'assets/projects/so-arm/p09-gazebo-box-mount.jpg',
+          alt: 'The SO-101 on the box lid between two bottles in the Gazebo reconstruction',
+          caption: 'Gazebo setup for the p09_014 experiment. The SO-101 sits on the box lid in the reconstructed tabletop scene.',
+          source: 'https://github.com/lhddw02/so-arm_ws/blob/6b1b37b8c019c0f0f703d8e248ee6c26aa945898/docs/simulation/p09-gazebo-box-mount.jpg'
+        },
+        {
+          src: 'assets/projects/so-arm/p09-viser-box-demo-result.png',
+          alt: 'Viser replay showing one bottle on its side after the simulated SO-101 nudged it from the box-top mount',
+          caption: 'Viser displays the Gazebo replay after the arm nudges the first bottle. The second bottle stays upright.',
+          source: 'https://github.com/lhddw02/so-arm_ws/blob/6b1b37b8c019c0f0f703d8e248ee6c26aa945898/docs/simulation/p09-viser-box-demo-result.png'
+        },
+        {
+          src: 'assets/projects/so-arm/demo-classroom-gazebo.jpg',
+          alt: 'SO-101 beside a cube, a bottle, and a can on the classroom table in Gazebo',
+          caption: 'The shared classroom preset uses fixed props that can block the simulated arm on contact.',
+          source: 'https://github.com/lhddw02/so-arm_ws/blob/6b1b37b8c019c0f0f703d8e248ee6c26aa945898/docs/simulation/demo-classroom-gazebo.jpg'
+        },
         {
           src: 'assets/projects/so-arm/fk-dashboard.png',
           alt: 'Forward-kinematics lab with desired and measured angles, TCP pose, and base-to-tool and world-to-tool matrices',
           caption: 'The live dashboard exposes measured joint states, tool pose, and transform matrices for the SO100 learning workspace.',
           source: 'https://github.com/lhddw02/so-arm_ws/blob/06d684578997ba114c5bcf6666d7769fe090a826/docs/fk_dashboard.png'
-        },
-        {
-          src: 'assets/projects/so-arm/fk-sliders.png',
-          alt: 'Joint sliders for shoulder pan, shoulder lift, elbow flex, wrist flex, wrist roll, and gripper',
-          caption: 'Independent joint controls publish desired angles while the dashboard reports the simulator’s measured states.',
-          source: 'https://github.com/lhddw02/so-arm_ws/blob/06d684578997ba114c5bcf6666d7769fe090a826/docs/fk_sliders.png'
         }
       ],
-      attribution: 'Robot geometry and original joint definitions are retained from the supplied SO100 model. The project contributions focus on simulation integration, control, kinematics, visualization, and verification.',
+      attribution: 'The workspace uses existing SO100 and SO-101 robot descriptions. The p09_014 preset uses the finalized AOE tabletop reconstruction.',
       updates: [
+        {
+          date: '2026-12-02',
+          title: 'Box-top mount and bottle-nudge demo',
+          description: 'Moved the SO-101 base onto the box lid in the p09_014 scene and updated the shared Gazebo and Viser demo. In the documented replay, the first bottle tipped and its centre shifted 12.5 cm.',
+          source: 'https://github.com/lhddw02/so-arm_ws/commit/6b1b37b8c019c0f0f703d8e248ee6c26aa945898'
+        },
+        {
+          date: '2026-12-01',
+          title: 'SO-101 hardware mirroring and reconstructed scenes',
+          description: 'Added the calibrated encoder source, launch options for Gazebo and Viser, and collision-enabled scene presets.',
+          source: 'https://github.com/lhddw02/so-arm_ws/commit/a16958e0a6a4ce662906d9b5570f5c003512a9f6'
+        },
         {
           date: '2026-10-08',
           title: 'SO-ARM simulation workspace published',
