@@ -38,7 +38,38 @@
   const status = (value) => `<span class="status-badge status-${escape(String(value || 'Exploring').toLowerCase().replace(/[^a-z]/g,''))}">${escape(value || 'Exploring')}</span>`;
   const stack = (items) => `<div class="stack">${(Array.isArray(items) ? items : []).map((item) => `<span class="stack-tag">${escape(item)}</span>`).join('')}</div>`;
   const detailList = (title, items) => Array.isArray(items) && items.length ? `<section class="project-detail-block"><h3>${escape(title)}</h3><ul>${items.map((item) => `<li>${escape(item)}</li>`).join('')}</ul></section>` : '';
-  const gallery = (items) => Array.isArray(items) && items.length ? `<section class="project-gallery" aria-label="Project visuals">${items.filter((item) => assetUrl(item.src)).map((item) => `<figure><a href="${escape(assetUrl(item.src))}" target="_blank" rel="noopener noreferrer" aria-label="Open full-size image: ${escape(item.alt)}"><img src="${escape(assetUrl(item.src))}" alt="${escape(item.alt)}" loading="lazy" decoding="async"></a><figcaption>${escape(item.caption || '')}${safeUrl(item.source) ? ` <a href="${escape(safeUrl(item.source))}" target="_blank" rel="noopener noreferrer">Repository source ↗</a>` : ''}</figcaption></figure>`).join('')}</section>` : '';
+  const gallery = (items) => {
+    if (!Array.isArray(items) || !items.length) return '';
+    const figures = items.map((item) => {
+      const src = assetUrl(item.src);
+      if (!src) return '';
+
+      const url = escape(src);
+      const label = escape(item.alt);
+      const source = safeUrl(item.source);
+      const caption = escape(item.caption);
+      const sourceLink = source ? ` <a href="${escape(source)}" target="_blank" rel="noopener noreferrer">Repository source ↗</a>` : '';
+
+      if (item.type === 'video') {
+        const poster = assetUrl(item.poster);
+        const posterAttribute = poster ? ` poster="${escape(poster)}"` : '';
+        return `<figure>
+          <video controls playsinline preload="none"${posterAttribute} aria-label="${label}">
+            <source src="${url}" type="video/mp4">
+          </video>
+          <figcaption>${caption} <a href="${url}" target="_blank" rel="noopener noreferrer">Open MP4 ↗</a>${sourceLink}</figcaption>
+        </figure>`;
+      }
+
+      return `<figure>
+        <a href="${url}" target="_blank" rel="noopener noreferrer" aria-label="Open full-size image: ${label}">
+          <img src="${url}" alt="${label}" loading="lazy" decoding="async">
+        </a>
+        <figcaption>${caption}${sourceLink}</figcaption>
+      </figure>`;
+    }).join('');
+    return figures ? `<section class="project-gallery" aria-label="Project visuals">${figures}</section>` : '';
+  };
   const projectLinks = (items) => (Array.isArray(items) ? items : []).map((item) => {
     const url = assetUrl(item.url);
     return url ? `<a class="text-link" href="${escape(url)}" target="_blank" rel="noopener noreferrer">${escape(item.label)} <span aria-hidden="true">↗</span></a>` : '';
@@ -138,7 +169,11 @@
     const bounds = dialog.getBoundingClientRect();
     if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
   });
-  dialog.addEventListener('close', () => { document.body.classList.remove('dialog-open'); dialogTrigger?.focus(); });
+  dialog.addEventListener('close', () => {
+    dialog.querySelectorAll('video').forEach((video) => video.pause());
+    document.body.classList.remove('dialog-open');
+    dialogTrigger?.focus();
+  });
 
   // Optional public GitHub activity; authored updates still drive the build log.
   // No token is needed or accepted. API failure leaves written updates intact.

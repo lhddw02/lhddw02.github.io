@@ -1,5 +1,5 @@
 // Edit this file to maintain the portfolio. Each project records source-backed
-// update dates and visual attribution. CalliRewrite visuals refreshed 2026-10-26.
+// update dates and visual attribution.
 window.PORTFOLIO_DATA = {
   profile: {
     name: 'LIU Haodong',
@@ -22,53 +22,78 @@ window.PORTFOLIO_DATA = {
       id: 'callirewrite',
       name: 'CalliRewrite · Panda Calligraphy',
       category: 'Research reimplementation',
-      description: 'Exploring robotic calligraphy with a Franka Panda browser viewer, scripted character trajectories, and a deformable brush-and-ink model, extending the open-source CalliRewrite project.',
-      stack: ['Python', 'Viser', 'NumPy', 'Pillow', 'URDF'],
-      status: 'Building',
+      description: 'A robotic calligraphy simulation on a Franka Panda. The ISDN5240 team built an automatic writing pipeline from KanjiVG strokes and evaluated replay of image-derived CalliRewrite trajectories in the same Viser workspace.',
+      stack: ['Python', 'Viser', 'KanjiVG', 'NumPy', 'Pillow', 'URDF'],
+      status: 'Finished',
       repo: 'https://github.com/lhddw02/CalliRewrite_Re',
       featured: true,
       visual: 'signal',
-      image: 'assets/projects/callirewrite/panda-overview-2026-10-26.png',
-      imageAlt: 'Panda calligraphy overview combining a Viser robot view with the yi ink canvas and deformable brush contact details',
+      image: 'assets/projects/callirewrite/viser-final-scene.png',
+      imageAlt: 'Final Viser demo preview with the simulated Franka Panda and its calligraphy workspace',
       imageFit: 'contain',
-      context: 'An exploratory reimplementation project based on CalliRewrite by Luo, Wu, and Lian (ICRA 2024). The added Panda viewer uses scripted strokes and an analytical brush model.',
+      context: 'ISDN5240 group project. RoboFab generates writing motion from ordered KanjiVG strokes. The CalliRewrite pilot replays coarse and refined trajectories exported by the published image-based method. Both use a simulated Panda and virtual Xuan paper.',
       features: [
-        'Interactive joint and Cartesian controls for a Franka Panda, with damped least-squares inverse kinematics.',
-        'Playback of scripted 永 (yong) and 一 (yi) trajectories with speed, pause, and loop controls.',
-        'Compression-dependent brush splay, tuft drag, and ink deposition on a 1024 × 1024 canvas.'
+        'Ordered KanjiVG strokes become pressure profiles and robot waypoints for brush contact, writing, lift, and travel.',
+        'Damped least-squares inverse kinematics holds the brush upright. A deformable brush model renders ink on virtual Xuan paper.',
+        'Viser replays native CalliRewrite exports and offers Ink Studio controls for exploring the rendered brush and ink.'
       ],
       contributions: [
-        'Added a standalone Panda calligraphy viewer with interactive controls and trajectory playback.',
-        'Implemented deformable brush contact and raster ink visualization to connect robot motion with stroke formation.',
-        'Documented reproducible startup, controls, and the generation of a deterministic simulation preview.'
+        'Built the Panda simulation and brush visualization in Viser, connecting robot motion with the accumulating ink.',
+        'The team developed and verified the structured RoboFab pipeline across ten simulation runs on seven characters. Repeated runs produced identical canvases.',
+        'The team integrated upstream CalliRewrite exports and evaluated native replay fidelity and refinement on two glyphs.'
       ],
       links: [
         {label: 'Viewer guide', url: 'https://github.com/lhddw02/CalliRewrite_Re/blob/main/panda_calligraphy/README.md'},
-        {label: 'Watch yi simulation', url: 'assets/projects/callirewrite/viser-yi-writing-2026-10-26.gif'},
+        {label: 'Experiment results', url: 'https://github.com/lhddw02/CalliRewrite_Re/tree/2255d9a48a533dc5cfceb6ae628fc64ecc031a9c/experiment'},
         {label: 'Original research', url: 'https://github.com/LoYuXr/CalliRewrite'}
       ],
       gallery: [
         {
-          src: 'assets/projects/callirewrite/panda-overview-2026-10-26.png',
-          alt: 'Updated calligraphy overview showing the Viser Panda scene, yi canvas with Panda-base axes, and computed brush contact',
-          caption: 'Updated repository overview: an actual Viser arm/table capture alongside computed yi canvas and brush-contact details. The panels illustrate different moments.',
-          source: 'https://github.com/lhddw02/CalliRewrite_Re/blob/bf0574962410c7d87b1672fb0d291e223fee9260/panda_calligraphy/docs/expected_simulation.png'
+          type: 'video',
+          src: 'assets/projects/callirewrite/viser-demo-30s.mp4',
+          poster: 'assets/projects/callirewrite/viser-final-scene.png',
+          alt: '30-second Viser demo of the Panda tracing 昨, with brush close-ups and Ink Studio controls',
+          caption: '30-second Viser demo of refined trajectory replay for 昨, with brush close-ups, Ink Studio controls, and completed writing. The clip is sped up. The preview slide describes the original recording at 1× speed.',
+          source: 'https://github.com/lhddw02/CalliRewrite_Re/blob/2255d9a48a533dc5cfceb6ae628fc64ecc031a9c/experiment/CalliRewrite_Panda_Viser_demo_30s.mp4'
+        },
+        {
+          src: 'assets/projects/callirewrite/viser-refined-replay.jpg',
+          alt: 'Viser screenshot showing the Panda and completed output of a separate 20-stroke-group refined replay',
+          caption: 'The second refined replay in Viser, with the simulated Panda alongside the input glyph and its reconstruction.',
+          source: 'https://github.com/lhddw02/CalliRewrite_Re/blob/2255d9a48a533dc5cfceb6ae628fc64ecc031a9c/panda_calligraphy/docs/callirewrite_refined_viser.jpg'
+        },
+        {
+          src: 'assets/projects/callirewrite/viser-ink-controls.jpg',
+          alt: 'Viser control panel with replay options and brush, ink, and paper settings',
+          caption: 'Viser replay and Ink Studio controls. The appearance settings are used to explore the rendered output.',
+          source: 'https://github.com/lhddw02/CalliRewrite_Re/blob/2255d9a48a533dc5cfceb6ae628fc64ecc031a9c/panda_calligraphy/presentation/Viser_ink_controls_v2.png'
+        },
+        {
+          src: 'assets/projects/callirewrite/robofab-reference-comparison.png',
+          alt: 'Side-by-side comparisons of KanjiVG reference strokes and simulated writing for seven characters',
+          caption: 'RoboFab results for seven characters. Reference strokes are from KanjiVG by Ulrich Apel and contributors (CC BY-SA 3.0).',
+          source: 'https://github.com/lhddw02/CalliRewrite_Re/blob/2255d9a48a533dc5cfceb6ae628fc64ecc031a9c/experiment/robofab/reference_comparison.png'
         },
         {
           src: 'assets/projects/callirewrite/viser-yi-writing-2026-10-26.gif',
           alt: 'Continuous Viser simulation recording of the Franka Panda writing the Chinese character yi, 一',
-          caption: 'Continuous Viser recording of scripted 一 (yi): approach, contact, sweep, and lift. This 19-second GIF repeats for viewing; simulation trajectory looping was disabled.',
+          caption: 'Earlier prototype recording of scripted 一 (yi), showing the approach, contact, sweep, and lift.',
           source: 'https://github.com/lhddw02/CalliRewrite_Re/blob/bf0574962410c7d87b1672fb0d291e223fee9260/panda_calligraphy/docs/viser_yi_drawing.gif'
-        },
-        {
-          src: 'assets/projects/callirewrite/upstream-teaser.png',
-          alt: 'Overview of the original CalliRewrite research by Luo, Wu, and Lian',
-          caption: 'Original CalliRewrite method overview, retained in the source repository. Credit: Luo, Wu, and Lian, ICRA 2024; shown as research context for the reimplementation.',
-          source: 'https://github.com/lhddw02/CalliRewrite_Re/blob/645d14d4a0cdaa661d289f513d638bebc2a71661/demo/teaser.png'
         }
       ],
-      attribution: 'Original CalliRewrite research and upstream assets belong to their credited authors. The added Panda viewer is a prototype with scripted trajectories; pretrained extraction checkpoints and a trained SAC policy are outside this viewer’s implementation.',
+      attribution: 'Group project by CHAN Ho, LIU Haodong, YANG Shi Long, and ZHANG Hanwen. Original CalliRewrite method by Yuxuan Luo, Zekun Wu, and Zhouhui Lian (ICRA 2024). RoboFab uses KanjiVG stroke data. The results shown here come from simulation.',
       updates: [
+        {
+          date: '2026-12-01',
+          title: 'Project completed',
+          description: 'Wrapped up the ISDN5240 project and documented the RoboFab verification runs and the CalliRewrite replay pilot in the final report.',
+          source: 'https://github.com/lhddw02/CalliRewrite_Re/tree/2255d9a48a533dc5cfceb6ae628fc64ecc031a9c/experiment'
+        },
+        {
+          date: '2026-11-24',
+          title: 'Final presentation',
+          description: 'Presented the ISDN5240 group project on robotic calligraphy, from stroke trajectories to simulated Panda motion and ink rendering.'
+        },
         {
           date: '2026-10-26',
           title: 'Overview and Viser yi recording updated',

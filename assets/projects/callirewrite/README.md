@@ -1,8 +1,38 @@
-# CalliRewrite reimplementation visuals
+# CalliRewrite project visuals
 
-Imported from [lhddw02/CalliRewrite_Re](https://github.com/lhddw02/CalliRewrite_Re). The current overview and Viser recording were downloaded on 2026-10-26; the earlier 2026-10-22 imports remain available. These are unchanged source files, not newly generated portfolio illustrations.
+The December 2 update adds the presentation cover, Viser screenshots, RoboFab comparison, and 30-second demonstration from [lhddw02/CalliRewrite_Re](https://github.com/lhddw02/CalliRewrite_Re).
 
-## Current overview and Viser recording (2026-10-26)
+## Current project media (2026-12-02)
+
+The images and the supplied MP4 match the files at [revision `2255d9a4`](https://github.com/lhddw02/CalliRewrite_Re/tree/2255d9a48a533dc5cfceb6ae628fc64ecc031a9c).
+
+| Local file | Exact pinned source | What it shows |
+| --- | --- | --- |
+| `viser-final-scene.png` | [`panda_calligraphy/presentation/CalliRewrite_Panda_Viser_demo_v2.png`](https://raw.githubusercontent.com/lhddw02/CalliRewrite_Re/2255d9a48a533dc5cfceb6ae628fc64ecc031a9c/panda_calligraphy/presentation/CalliRewrite_Panda_Viser_demo_v2.png) | A presentation composite for dataset image 0, 昨 (yesterday): a Viser Panda scene beside input and native brush-output panels. It labels 10 stroke groups and 400 recorded contact samples. This is a labelled composite, not a single synchronized screenshot. |
+| `viser-refined-replay.jpg` | [`panda_calligraphy/docs/callirewrite_refined_viser.jpg`](https://raw.githubusercontent.com/lhddw02/CalliRewrite_Re/2255d9a48a533dc5cfceb6ae628fc64ecc031a9c/panda_calligraphy/docs/callirewrite_refined_viser.jpg) | A completed Viser refined-replay screenshot for the separate dataset image 6, with 20 stroke groups. It shows the Panda and paper beside playback controls, the input glyph, and native source reconstruction. This is not the 昨 example used in the supplied video; the visible playback-speed setting is 4. |
+| `viser-ink-controls.jpg` | [`panda_calligraphy/presentation/Viser_ink_controls_v2.png`](https://raw.githubusercontent.com/lhddw02/CalliRewrite_Re/2255d9a48a533dc5cfceb6ae628fc64ecc031a9c/panda_calligraphy/presentation/Viser_ink_controls_v2.png) | A Viser Ink studio screenshot showing color, opacity, ink level, paper absorbency/bleed and footprint-scale controls. The visible interface explicitly identifies this mode as an artistic preview, not a verification result; bleed is a soft raster halo rather than fluid simulation. The source file contains JPEG bytes despite its `.png` suffix; only the local extension was corrected, without changing the bytes. |
+| `robofab-reference-comparison.png` | [`experiment/robofab/reference_comparison.png`](https://raw.githubusercontent.com/lhddw02/CalliRewrite_Re/2255d9a48a533dc5cfceb6ae628fc64ecc031a9c/experiment/robofab/reference_comparison.png) | Seven KanjiVG stroke-centerline references at left (永, 一, 人, 春, 江, 月, 夜), with their simulated inverse-kinematics and brush output at right. This is an archived RoboFab drawing comparison, not a CalliRewrite target-overlap benchmark or real-robot measurement. |
+| `viser-demo-30s.mp4` | [`experiment/CalliRewrite_Panda_Viser_demo_30s.mp4`](https://raw.githubusercontent.com/lhddw02/CalliRewrite_Re/2255d9a48a533dc5cfceb6ae628fc64ecc031a9c/experiment/CalliRewrite_Panda_Viser_demo_30s.mp4) | An accelerated, silent demonstration of the Panda replaying the refined trajectory for 昨 (dataset image 0), followed by Ink studio controls, deformable brush and finished-ink previews. On-screen 1× and timing labels refer to the longer original recording, not the speed of this accelerated clip. |
+
+The supplied MP4 is a silent **1920 × 1080** AVC/H.264 recording with a duration of **30.534 seconds**. The presentation cover for 昨 also serves as its poster image.
+
+| Local file | Git blob hash |
+| --- | --- |
+| `viser-final-scene.png` | `0a9d2624c71093cc46f56cb25760da73bfc0a340` |
+| `viser-refined-replay.jpg` | `36fb32b01b6ea5fe2f2aeff13e0b25cb820a575e` |
+| `viser-ink-controls.jpg` | `f07583f5d24b4ccc9bf10e3871b4bf363641ee14` |
+| `robofab-reference-comparison.png` | `993735d448d1b6489c7ddfb9cdc062e206812c36` |
+| `viser-demo-30s.mp4` | `10f88e80b8d24252dda4237e7554b526f5ab7e79` |
+
+All five copied files match the pinned repository Git blobs. For the exact clip description and drawing-test attribution, see the source [experiment README](https://github.com/lhddw02/CalliRewrite_Re/blob/2255d9a48a533dc5cfceb6ae628fc64ecc031a9c/experiment/README.md).
+
+### KanjiVG attribution for the RoboFab comparison
+
+The KanjiVG-derived portions use resampled and transformed [KanjiVG](https://kanjivg.tagaini.net/) stroke data by **Ulrich Apel and KanjiVG contributors**, release **r20260714**, distributed under [Creative Commons Attribution-ShareAlike 3.0](https://creativecommons.org/licenses/by-sa/3.0/). The portfolio copy of `reference_comparison.png` is unchanged from the source repository. The archived RoboFab evidence is credited by the source to [BelugaRex/CalliRewrite_Re, commit `0d33d2b`](https://github.com/BelugaRex/CalliRewrite_Re/tree/0d33d2ba68261c7a8a8d24f7afa19bff8eab85cb/robofab_sim/evidence). Preserve these credits and share-alike terms for the KanjiVG-derived portions.
+
+The upstream CalliRewrite method and inherited assets remain credited to Yuxuan Luo, Zekun Wu and Zhouhui Lian. Keep the retained repository `LICENSE.txt`; it does not replace the KanjiVG attribution and CC BY-SA terms above.
+
+## Earlier overview and Viser recording (2026-10-26)
 
 Pinned to commit [`bf0574962410c7d87b1672fb0d291e223fee9260`](https://github.com/lhddw02/CalliRewrite_Re/commit/bf0574962410c7d87b1672fb0d291e223fee9260) (2026-10-26, author `lhddw02`, message `updated visuals`). New local filenames preserve the earlier assets and distinguish this revision.
 
